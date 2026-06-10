@@ -1,0 +1,102 @@
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+      <link rel="stylesheet" href="style.css">
+            
+            
+<script type="text/javascript">
+
+var ie =  document.all;
+var nn6 = document.getElementById&&!document.all;
+var isdrag=false;
+var x,y;
+var dobj;
+ 
+function movemouse(e)
+{
+  if (isdrag)
+  {
+    dobj.style.left = nn6 ? tx + e.clientX - x : tx + event.clientX - x;
+    dobj.style.top  = nn6 ? ty + e.clientY - y : ty + event.clientY - y;
+    return false;
+  }
+}
+ 
+function selectmouse(e)
+{
+  var fobj       = nn6 ? e.target : event.srcElement;
+  var topelement = nn6 ? "HTML" : "BODY";
+  while (fobj.tagName != topelement && fobj.className != "drawimage")
+  {
+    fobj = nn6 ? fobj.parentNode : fobj.parentElement;
+  }
+ 
+  if (fobj.className=="drawimage")
+  {
+    isdrag = true;
+    dobj = fobj;
+    tx = parseInt(dobj.style.left+0);
+    ty = parseInt(dobj.style.top+0);
+    x = nn6 ? e.clientX : event.clientX;
+    y = nn6 ? e.clientY : event.clientY;
+    document.onmousemove=movemouse;
+    return false;
+  }
+ 
+}
+ 
+document.onmousedown=selectmouse;
+document.onmouseup=new Function("isdrag=false");
+
+ 
+</script>
+</head>
+<body> 
+
+  <div class="sessao1" id="img1">
+  </div>
+              <h3>Exemplo</h3>
+           <div class="ex">
+              
+            <img src="img/_Noite Estrelada_ de Vincent van Gogh, 1889.jpeg" alt="#" width="300">
+           </div>
+
+
+
+           <div class="area">
+            
+           </div>
+
+    <div class="caixa">
+        
+        <img src="quebracbc/row-1-column-1.png" width="202" height="212" class="drawimage">
+        <img src="quebracbc/row-1-column-2.png" width="202" height="212" class="drawimage">
+        <img src="quebracbc/row-1-column-3.png" width="202" height="212" class="drawimage">
+        <img src="quebracbc/row-2-column-1.png" width="202" height="212" class="drawimage">
+        <img src="quebracbc/row-2-column-2.png" width="202" height="212" class="drawimage">
+        <img src="quebracbc/row-2-column-3.png" width="202" height="212" class="drawimage">
+        <img src="quebracbc/row-3-column-1.png" width="202" height="212" class="drawimage">
+        <img src="quebracbc/row-3-column-2.png" width="202" height="212" class="drawimage">
+        <img src="quebracbc/row-3-column-3.png" width="202" height="212" class="drawimage">
+        <img src="quebracbc/row-4-column-1.png" width="202" height="212" class="drawimage">
+        <img src="quebracbc/row-4-column-2.png" width="202" height="212" class="drawimage">
+        <img src="quebracbc/row-4-column-3.png" width="202" height="212" class="drawimage">
+
+    </div>
+
+    <div class="linha"></div>
+
+    
+   
+    
+   </body>
+   <!--
+.
+░░░░░███████ ]▄▄▄▄▄▄ `~~~~~~ ~~~~ ~~~~ ~~~
+▂▄▅████████▅▄▃ ...............
+Il███████████████████]
+◥⊙▲⊙▲⊙▲⊙▲⊙▲⊙▲⊙◤..
+By Kenny = Pedro Kennedy + Manu Britto -->
+</html>
